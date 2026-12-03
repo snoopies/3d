@@ -84,8 +84,17 @@ fed_rates['Date'] = pd.to_datetime(fed_rates['Date'])
 fed_rates['Rate'] = pd.to_numeric(fed_rates['Rate'], errors='coerce')
 fed_rates = fed_rates.set_index('Date')['Rate'].dropna().loc['2000-01-01':]
 
-# 绘制定投收益和联邦基金利率，分别使用左右纵轴
-fig, profit_axis = plt.subplots(figsize=(12, 6))
+# 美国劳工部联邦最低时薪及生效日期；最后一个点用于延伸当前时薪阶梯线
+chart_end = max(data.index[-1], fed_rates.index[-1])
+minimum_wages = pd.Series(
+    [5.15, 5.85, 6.55, 7.25, 7.25],
+    index=pd.to_datetime([
+        '2000-01-01', '2007-07-24', '2008-07-24', '2009-07-24', chart_end,
+    ]),
+)
+
+# 绘制定投收益、联邦基金利率和最低时薪，分别使用独立纵轴
+fig, profit_axis = plt.subplots(figsize=(13, 6))
 profit_axis.plot(dates, profits, label='Investment Profit', color='blue')
 profit_axis.axhline(y=0, color='gray', linestyle='--')
 profit_axis.set_xlabel('Date', fontsize=12)
@@ -102,11 +111,26 @@ rate_axis.set_ylabel('Federal Funds Rate (%)', color='darkorange', fontsize=12)
 rate_axis.tick_params(axis='y', labelcolor='darkorange')
 rate_axis.set_ylim(bottom=0)
 
+wage_axis = profit_axis.twinx()
+wage_axis.spines['right'].set_position(('outward', 60))
+wage_axis.step(
+    minimum_wages.index, minimum_wages.values, where='post',
+    label='Federal Minimum Wage', color='green', linewidth=1.5,
+)
+wage_axis.set_ylabel('Federal Minimum Wage (USD/hour)', color='green', fontsize=12)
+wage_axis.tick_params(axis='y', labelcolor='green')
+wage_axis.set_ylim(bottom=0)
+
 profit_line, profit_label = profit_axis.get_legend_handles_labels()
 rate_line, rate_label = rate_axis.get_legend_handles_labels()
-profit_axis.legend(profit_line + rate_line, profit_label + rate_label, loc='upper left')
+wage_line, wage_label = wage_axis.get_legend_handles_labels()
+profit_axis.legend(
+    profit_line + rate_line + wage_line,
+    profit_label + rate_label + wage_label,
+    loc='upper left',
+)
 profit_axis.set_title(
-    'SPY Monthly Investment Profit vs. Federal Funds Rate (Since 2000)',
+    'SPY Investment Profit, Federal Funds Rate & Minimum Wage (Since 2000)',
     fontsize=14,
 )
 fig.tight_layout()
