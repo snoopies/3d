@@ -21,3 +21,14 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Python and local credentials
+__pycache__/
+*.py[cod]
+/kaggle.json
+/access_token
+
+# Downloaded market data and generated artifacts
+/data/
+/outputs/
+/kaggle_dataset/

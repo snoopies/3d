@@ -1,0 +1,16 @@
+{
+  "id": "snoopies2013/csi-1000-etf-next-day-high-low-prediction",
+  "title": "CSI 1000 ETF Next-Day High Low Prediction",
+  "code_file": "csi1000_etf_prediction.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "snoopies2013/csi1000-etf-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "category_ids": []
+}
