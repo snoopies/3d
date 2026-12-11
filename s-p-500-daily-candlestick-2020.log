@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":11.502825179,"data":"Fetching ^GSPC data from 2020-01-01 to today...\n"}
+,{"stream_name":"stdout","time":12.081586751,"data":"CSV saved to: /kaggle/working/sp500_daily.csv\n"}
+,{"stream_name":"stdout","time":15.0150699,"data":"Chart saved to: /kaggle/working/sp500_daily_candlestick.png\n"}
+,{"stream_name":"stdout","time":15.015112826,"data":"\n"}
+,{"stream_name":"stdout","time":15.015118859,"data":"========== Execution Summary ==========\n"}
+,{"stream_name":"stdout","time":15.015123272,"data":"Ticker: ^GSPC\n"}
+,{"stream_name":"stdout","time":15.015127282,"data":"Rows fetched: 1,745\n"}
+,{"stream_name":"stdout","time":15.015195473,"data":"Actual date range: 2020-01-02 to 2026-12-10\n"}
+,{"stream_name":"stdout","time":15.015214171,"data":"CSV output: /kaggle/working/sp500_daily.csv\n"}
+,{"stream_name":"stdout","time":15.015299385,"data":"PNG output: /kaggle/working/sp500_daily_candlestick.png\n"}
+,{"stream_name":"stdout","time":15.015306168,"data":"Execution completed successfully.\n"}
+,{"stream_name":"stdout","time":15.015310184,"data":"=======================================\n"}
+,{"stream_name":"stderr","time":18.138908542,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":18.138963671,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":18.498351222,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":18.498382131,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":19.687220915,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":21.078993893,"data":"[NbConvertApp] Writing 296246 bytes to __results__.html\n"}
+]
