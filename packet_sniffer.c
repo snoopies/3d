@@ -663,7 +663,6 @@ int main(int argc, char **argv)
         }
     }
 
-capture_finished:
     printf("\n已停止，共显示 %llu 个数据包。\n", packet_count);
     exit_code = 0;
 
