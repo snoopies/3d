@@ -32,3 +32,6 @@ __pycache__/
 /data/
 /outputs/
 /kaggle_dataset/
+
+# Windows packet sniffer build artifact
+/win10-packet-sniffer.exe

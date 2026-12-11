@@ -1,0 +1,42 @@
+name: Build Windows packet sniffer
+
+on:
+  push:
+    paths:
+      - packet_sniffer.c
+      - .github/workflows/build-windows-sniffer.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Enable MSVC x64 tools
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Compile executable
+        shell: cmd
+        run: cl.exe /nologo /std:c11 /W4 /WX /O2 /utf-8 packet_sniffer.c /Fe:win10-packet-sniffer.exe /link ws2_32.lib
+
+      - name: Smoke test command-line help
+        shell: pwsh
+        run: |
+          $output = & .\win10-packet-sniffer.exe --help
+          if ($LASTEXITCODE -ne 0) { throw "Help command failed with exit code $LASTEXITCODE" }
+          $output
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: win10-packet-sniffer-x64
+          path: win10-packet-sniffer.exe
+          if-no-files-found: error
+          retention-days: 30
